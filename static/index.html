@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Learn-Scroll | Bite-Sized Wikipedia Feed</title>
-  <meta name="description" content="A TikTok-style infinite feed of curated, bite-sized Wikipedia summaries for continuous micro-learning.">
+  <meta name="author" content="Mick M">
+  <meta name="copyright" content="Copyright © Mick M. All Rights Reserved.">
   
   <!-- Mobile & PWA Optimization -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,17 +18,20 @@
 <body>
   <!-- Header Navbar -->
   <header class="app-header">
-    <div class="brand-logo">
-      <svg viewBox="0 0 24 24" fill="none">
-        <defs>
-          <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#00f2fe" />
-            <stop offset="100%" stop-color="#4facfe" />
-          </linearGradient>
-        </defs>
-        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>Learn-Scroll</span>
+    <div class="brand-container">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f2fe" />
+              <stop offset="100%" stop-color="#4facfe" />
+            </linearGradient>
+          </defs>
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Learn-Scroll</span>
+      </div>
+      <span class="creator-badge">By Mick M</span>
     </div>
 
     <div class="header-actions">
@@ -63,6 +67,9 @@
       <div id="bookmarks-list" class="bookmarks-list">
         <!-- Bookmark items injected via JS -->
       </div>
+      <footer class="drawer-footer">
+        <p>Learn-Scroll &bull; Created by <strong>Mick M</strong></p>
+      </footer>
     </aside>
   </div>
 
