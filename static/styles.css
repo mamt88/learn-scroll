@@ -78,8 +78,15 @@ body, html {
   color: var(--accent-cyan);
   background: rgba(0, 242, 254, 0.12);
   border: 1px solid rgba(0, 242, 254, 0.3);
-  padding: 3px 8px;
+  padding: 3px 10px;
   border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.creator-badge:hover {
+  background: rgba(0, 242, 254, 0.25);
+  transform: translateY(-1px);
 }
 
 .brand-logo svg {
