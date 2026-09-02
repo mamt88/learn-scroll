@@ -82,14 +82,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Fetch articles from FastAPI backend
+  // Fetch articles from FastAPI when hosted with the Python server. On GitHub
+  // Pages, call Wikipedia directly because static hosting cannot run FastAPI.
   async function fetchMoreArticles(count = 5) {
     if (isLoading) return [];
     isLoading = true;
 
     try {
-      const response = await fetch(`/api/feed?count=${count}`);
-      const data = await response.json();
+      const isGitHubPages = window.location.hostname.endsWith('github.io');
+      const data = isGitHubPages
+        ? await fetchWikipediaArticles(count)
+        : await fetchBackendArticles(count);
 
       if (data.status === 'success' && data.articles) {
         const newArticles = [];
@@ -106,6 +109,45 @@ document.addEventListener('DOMContentLoaded', () => {
       isLoading = false;
     }
     return [];
+  }
+
+  async function fetchBackendArticles(count) {
+    const response = await fetch(`/api/feed?count=${count}`);
+    if (!response.ok) throw new Error(`Learn-Scroll API returned ${response.status}`);
+    return response.json();
+  }
+
+  async function fetchWikipediaArticles(count) {
+    const apiUrl = new URL('https://en.wikipedia.org/w/api.php');
+    apiUrl.search = new URLSearchParams({
+      action: 'query',
+      generator: 'random',
+      grnnamespace: '0',
+      grnlimit: String(count),
+      prop: 'extracts|pageimages|info',
+      exintro: '1',
+      explaintext: '1',
+      piprop: 'thumbnail',
+      pithumbsize: '1000',
+      inprop: 'url',
+      format: 'json',
+      origin: '*'
+    });
+
+    const response = await fetch(apiUrl);
+    if (!response.ok) throw new Error(`Wikipedia API returned ${response.status}`);
+    const payload = await response.json();
+    const articles = Object.values(payload.query?.pages || {})
+      .filter(page => page.extract?.trim())
+      .map(page => ({
+        title: page.title,
+        extract: page.extract.trim(),
+        page_url: page.fullurl || `https://en.wikipedia.org/?curid=${page.pageid}`,
+        thumbnail_url: page.thumbnail?.source || null,
+        page_id: page.pageid
+      }));
+
+    return { status: 'success', count: articles.length, articles };
   }
 
   // Render a single TikTok-style slide card
