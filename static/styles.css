@@ -101,6 +101,31 @@ body, html {
   gap: 12px;
 }
 
+.support-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 214, 102, 0.45);
+  border-radius: 20px;
+  background: rgba(255, 214, 102, 0.1);
+  color: #ffe09a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.support-btn:hover,
+.support-btn:focus-visible {
+  border-color: #ffd666;
+  background: rgba(255, 214, 102, 0.2);
+  box-shadow: 0 8px 22px rgba(255, 193, 7, 0.14);
+  outline: none;
+  transform: translateY(-2px);
+}
+
 .icon-btn {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--glass-border);
@@ -465,4 +490,47 @@ body, html {
 
 .drawer-footer strong {
   color: var(--accent-cyan);
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    padding: 0 14px;
+  }
+
+  .brand-container {
+    gap: 7px;
+  }
+
+  .brand-logo {
+    font-size: 1.05rem;
+  }
+
+  .brand-logo svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .creator-badge {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .support-btn {
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .support-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }
