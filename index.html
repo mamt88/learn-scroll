@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07130f">
+  <meta name="description" content="Learn Scroll turns Wikipedia into a calm, bite-sized feed for everyday discovery.">
+  <meta property="og:title" content="Learn Scroll — Curiosity, one scroll at a time">
+  <meta property="og:description" content="Explore bite-sized knowledge from Wikipedia in a simple, swipeable learning feed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mamt88.github.io/learn-scroll/">
+  <title>Learn Scroll — Curiosity, one scroll at a time</title>
+  <link rel="preconnect" href="https://en.wikipedia.org">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#top" aria-label="Learn Scroll home">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span>Learn Scroll</span>
+    </a>
+    <div class="header-meta">
+      <span class="live-indicator"><span></span>Wikipedia live feed</span>
+      <button class="icon-button" id="savedButton" type="button" aria-label="Show saved topics" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.5L6 21V4.8Z"/></svg>
+        <span class="saved-count" id="savedCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro-card feed-card" aria-labelledby="introTitle">
+      <div class="intro-inner">
+        <p class="eyebrow">A better kind of scroll</p>
+        <h1 id="introTitle">Feed your <em>curiosity.</em></h1>
+        <p>Discover something unexpected in under a minute. Each scroll brings you a fresh, bite-sized topic from Wikipedia.</p>
+        <button class="primary-button" id="startButton" type="button">
+          Start learning
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <p class="scroll-hint"><span aria-hidden="true">↓</span> Scroll or swipe to explore</p>
+      </div>
+      <div class="intro-orbit orbit-one" aria-hidden="true"></div>
+      <div class="intro-orbit orbit-two" aria-hidden="true"></div>
+    </section>
+
+    <div id="feed" aria-live="polite" aria-busy="true"></div>
+
+    <section class="loading-card feed-card" id="loadingCard" aria-label="Loading another topic">
+      <div class="loading-inner">
+        <div class="loader" aria-hidden="true"></div>
+        <p>Finding your next curiosity…</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Learn Scroll needs JavaScript enabled to fetch new topics from Wikipedia.</div>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
