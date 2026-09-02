@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Learn-Scroll | Bite-Sized Wikipedia Feed</title>
+  <meta name="author" content="Mick M">
+  <meta name="copyright" content="Copyright © Mick M. All Rights Reserved.">
+  
+  <!-- Mobile & PWA Optimization -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LearnScroll">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- Header Navbar -->
+  <header class="app-header">
+    <div class="brand-container">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f2fe" />
+              <stop offset="100%" stop-color="#4facfe" />
+            </linearGradient>
+          </defs>
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Learn-Scroll</span>
+      </div>
+      <a href="https://mamt88.github.io" target="_blank" rel="noopener noreferrer" class="creator-badge">By Mick M ↗</a>
+    </div>
+
+    <div class="header-actions">
+      <button id="bookmark-btn" class="icon-btn" title="Saved Bookmarks" aria-label="View Saved Bookmarks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span id="bookmark-count-badge" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Feed Container -->
+  <main id="feed-container" class="feed-container" role="feed" tabindex="0" aria-busy="true">
+    <!-- Initial Loading Skeleton -->
+    <section class="card-slide" id="initial-loader">
+      <div class="skeleton-card">
+        <div class="skeleton-box" style="height: 40%; width: 100%;"></div>
+        <div class="skeleton-box" style="height: 30px; width: 60%;"></div>
+        <div class="skeleton-box" style="height: 100px; width: 100%;"></div>
+        <div class="skeleton-box" style="height: 45px; width: 100%; margin-top: auto;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bookmarks Drawer Modal -->
+  <div id="modal-overlay" class="modal-overlay" aria-hidden="true">
+    <aside class="drawer">
+      <div class="drawer-header">
+        <h2 class="drawer-title">Saved Articles</h2>
+        <button id="close-modal-btn" class="icon-btn" aria-label="Close Bookmarks">✕</button>
+      </div>
+      <div id="bookmarks-list" class="bookmarks-list">
+        <!-- Bookmark items injected via JS -->
+      </div>
+      <footer class="drawer-footer">
+        <p>Learn-Scroll &bull; Created by <a href="https://mamt88.github.io" target="_blank" rel="noopener noreferrer" class="creator-footer-link">Mick M</a></p>
+      </footer>
+    </aside>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
