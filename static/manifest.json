@@ -2,7 +2,7 @@
   "name": "Learn-Scroll",
   "short_name": "LearnScroll",
   "description": "TikTok-style infinite feed of curated bite-sized Wikipedia summaries.",
-  "start_url": "/",
+  "start_url": "/learn-scroll/",
   "display": "standalone",
   "background_color": "#0a0c10",
   "theme_color": "#0a0c10",
